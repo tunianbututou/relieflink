@@ -1,0 +1,17 @@
+.venv
+.git
+.trae
+.screenshots
+**/__pycache__
+**/*.pyc
+frontend/node_modules
+backend/relief.db
+backend/relief.db-shm
+backend/relief.db-wal
+backend/uploads
+SUPERVISION_LOG.md
+*.log
+
+dist
+.env*
+submission

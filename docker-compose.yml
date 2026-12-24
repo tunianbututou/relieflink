@@ -1,0 +1,27 @@
+services:
+  relieflink:
+    build:
+      context: .
+      args:
+        PIP_INDEX_URL: "${PIP_INDEX_URL:-https://mirrors.cloud.tencent.com/pypi/simple}"
+    image: relieflink:latest
+    container_name: relieflink
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8000"
+    environment:
+      PORT: 8000
+      RELIEFLINK_SECRET_KEY: "${RELIEFLINK_SECRET_KEY:-}"
+      RELIEFLINK_DB: /data/relief.db
+    volumes:
+      - relief_data:/data
+      - relief_uploads:/app/backend/uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  relief_data:
+  relief_uploads:
